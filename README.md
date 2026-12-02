@@ -1,8 +1,12 @@
 # Pyro Telecom – SS7 & SIM OTA Internship Assignment
 
-Solutions to the Pyro Telecom internship assignment covering SS7 signalling, SMS delivery, SIM OTA provisioning, SQL analysis, Python data processing and TBCD encoding/decoding.
+Solutions to the Pyro Telecom internship assignment covering SS7 signalling, SMS delivery, SIM OTA provisioning, SQL analysis, Python data processing, and TBCD encoding/decoding.
 
-> **Author:** M. Himamanth Kumar · [LinkedIn](https://www.linkedin.com/in/YOUR_PROFILE) · himamanthkumarm@gmail.com . [GitHub]: himamanth-kumar . Repository: Pyro-SS7-Internship-Assignment
+> **Author:** M. Himamanth Kumar  
+> **Email:** himamanthkumarm@gmail.com  
+> **LinkedIn:** [Himamanth Kumar](https://www.linkedin.com/in/himamanth-kumar-236929263/)  
+> **GitHub:** [himamanth-kumar](https://github.com/himamanth-kumar)  
+> **Repository:** [Pyro-SS7-Internship-Assignment](https://github.com/himamanth-kumar/Pyro-SS7-Internship-Assignment)
 
 ---
 
@@ -25,12 +29,13 @@ Solutions to the Pyro Telecom internship assignment covering SS7 signalling, SMS
 ## Assignment Map
 
 | Part | Topic | Deliverable |
-|------|-------|-------------|
-| **A** | SS7 fundamentals: protocol layers, network elements (HLR, VLR, MSC, SMSC), IMSI vs MSISDN, Global Title Translation, SMS delivery | [`docs/Part_A_SS7_Basics.md`](docs/Part_A_SS7_Basics.md) |
-| **B** | Signalling diagrams: Mobile-Terminated SMS and SIM OTA provisioning | [`diagrams/`](diagrams/) |
-| **C** | SQL analysis: delivery duration, slot classification, percentage and cumulative percentage, TIMSIs with no successful delivery | [`sql/ota_analysis.sql`](sql/ota_analysis.sql), [`docs/Part_C_SQL_Analysis.md`](docs/Part_C_SQL_Analysis.md) |
-| **D** | Python: CSV processing, delivery slot statistics, bar chart, TBCD encode/decode | [`python/`](python/), [`docs/Q14_TBCD_Encoding_Decoding.md`](docs/Q14_TBCD_Encoding_Decoding.md) |
-| **E** | Technical analysis: why OTA delivery performance differs between operators, and recommended improvements | [`docs/Q13_OTA_Delivery_Analysis.md`](docs/Q13_OTA_Delivery_Analysis.md) |
+|---|---|---|
+| **A** | SS7 fundamentals: protocol layers, HLR, VLR, MSC, SMSC, IMSI vs MSISDN, Global Title Translation and SMS delivery | `docs/Pyro_Assignment.pdf`  |
+| **B** | Signalling diagrams: Mobile-Terminated SMS and SIM OTA provisioning | `diagrams/` |
+| **C** | SQL analysis: delivery duration, slot classification, percentages, cumulative percentages and unsuccessful deliveries | `sql/ota_analysis.sql`, `docs/Part_C_SQL_Analysis.md` |
+| **D – Q13** | Python CSV processing, delivery slot statistics and bar chart generation | `python/ota_analysis.py`, `docs/Q13_OTA_Delivery_Analysis.md` |
+| **D – Q14** | TBCD encoding and decoding | `python/tbcd.py`, `docs/Q14_TBCD_Encoding_Decoding.md` |
+| **E** | Technical analysis of OTA delivery performance and recommended improvements | Included in the assignment document |
 
 ---
 
@@ -38,25 +43,32 @@ Solutions to the Pyro Telecom internship assignment covering SS7 signalling, SMS
 
 ```text
 Pyro-SS7-Internship-Assignment/
+│
 ├── docs/
 │   ├── Part_A_SS7_Basics.md
 │   ├── Part_C_SQL_Analysis.md
 │   ├── Q13_OTA_Delivery_Analysis.md
-│   └── Q14_TBCD_Encoding_Decoding.md
+│   ├── Q14_TBCD_Encoding_Decoding.md
+│   └── Pyro_Assignment.pdf
+│
 ├── diagrams/
 │   ├── mt_sms_flow.mmd
 │   ├── mt_sms_flow.png
 │   ├── sim_ota_provisioning_flow.mmd
 │   └── sim_ota_provisioning_flow.png
+│
 ├── sql/
 │   └── ota_analysis.sql
+│
 ├── python/
 │   ├── ota_analysis.py
 │   ├── tbcd.py
 │   ├── ota_delivery_analysis.ipynb
 │   └── ota_report_sample.csv
+│
 ├── output/
 │   └── ota_slots.png
+│
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -67,30 +79,50 @@ Pyro-SS7-Internship-Assignment/
 ## Tech Stack
 
 | Area | Tools |
-|------|-------|
+|---|---|
 | Database | MySQL 8 |
-| Language | Python 3.x (CSV processing, datetime calculations, TBCD) |
-| Visualisation | Matplotlib |
+| Programming Language | Python 3 |
+| Data Processing | CSV, datetime |
+| Data Visualization | Matplotlib |
+| Interactive Analysis | Jupyter Notebook |
 | Diagrams | Mermaid |
-| Telecom concepts | SS7, SIGTRAN, MAP, HLR, VLR, MSC, SMSC, SIM OTA |
+| Telecom Concepts | SS7, SIGTRAN, MAP, HLR, VLR, MSC, SMSC, SIM OTA |
 
 ---
 
 ## Quick Start
 
+### 1. Clone the repository
+
 ```bash
-# 1. Clone
-git clone https://github.com/YOUR_USERNAME/Pyro-SS7-Internship-Assignment.git
+git clone https://github.com/himamanth-kumar/Pyro-SS7-Internship-Assignment.git
+
 cd Pyro-SS7-Internship-Assignment
+```
 
-# 2. Create a virtual environment
+### 2. Create a virtual environment
+
+```bash
 python3 -m venv venv
+```
 
-# 3. Activate it
-source venv/bin/activate        # macOS / Linux
-venv\Scripts\activate           # Windows (cmd / PowerShell)
+### 3. Activate the virtual environment
 
-# 4. Install dependencies
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
@@ -104,8 +136,12 @@ From the project root:
 python python/ota_analysis.py
 ```
 
-- **Input:** `python/ota_report_sample.csv`
-- **Output:** delivery slot statistics printed to the console and a bar chart saved to `output/ota_slots.png`
+**Input:**
+- `python/ota_report_sample.csv`
+
+**Output:**
+- OTA delivery slot statistics printed in the terminal.
+- Bar chart generated at `output/ota_slots.png`.
 
 To explore the analysis interactively:
 
@@ -117,17 +153,25 @@ jupyter notebook python/ota_delivery_analysis.ipynb
 
 ## TBCD Encoder/Decoder
 
-`python/tbcd.py` implements TBCD (Telephony Binary Coded Decimal) encoding and decoding, as used for IMSI and MSISDN fields in SS7/MAP.
+The `python/tbcd.py` file implements TBCD (Telephony Binary Coded Decimal) encoding and decoding.
+
+TBCD stores two decimal digits in one byte by placing the first digit in the low nibble and the second digit in the high nibble. For an odd number of digits, the final unused nibble is filled with `F`.
+
+Example:
 
 ```python
-from python.tbcd import encode_tbcd, decode_tbcd   # adjust names to match tbcd.py
+from python.tbcd import encode_tbcd, decode_tbcd
 
-encoded = encode_tbcd("919876543210")
-print(encoded.hex())            # digit pairs with nibbles swapped, padded with F if odd length
-print(decode_tbcd(encoded))     # "919876543210"
+imsi = "001010123456789"
+
+encoded = encode_tbcd(imsi)
+decoded = decode_tbcd(encoded)
+
+print("Encoded:", encoded)
+print("Decoded:", decoded)
 ```
 
-Or run the built-in examples:
+Run the implementation directly:
 
 ```bash
 python python/tbcd.py
@@ -139,65 +183,84 @@ See [`docs/Q14_TBCD_Encoding_Decoding.md`](docs/Q14_TBCD_Encoding_Decoding.md) f
 
 ## Running the SQL Analysis
 
-**Requirements:** MySQL 8 (window functions are used for cumulative percentages).
+**Requirement:** MySQL 8
+
+Execute the SQL script:
 
 ```bash
-mysql -u <user> -p < sql/ota_analysis.sql
+mysql -u <username> -p < sql/ota_analysis.sql
 ```
 
-Or open `sql/ota_analysis.sql` in MySQL Workbench and run it. The script:
+Alternatively, open `sql/ota_analysis.sql` in MySQL Workbench and execute it.
 
-1. Creates the OTA report table and loads the sample data.
-2. Calculates delivery duration per message.
-3. Classifies each delivery into a time slot.
-4. Computes percentage and cumulative percentage per slot.
-5. Lists TIMSIs with no successful delivery.
+The script covers:
+
+1. Creation of the OTA report table.
+2. Loading sample OTA report records.
+3. Calculation of delivery duration.
+4. Classification of deliveries into time slots.
+5. Calculation of percentages and cumulative percentages.
+6. Identification of TIMSIs with no successful delivery.
 
 ---
 
 ## Diagrams
 
-### Mobile-Terminated SMS flow
+### Mobile-Terminated SMS Flow
 
-![MT SMS flow](diagrams/mt_sms_flow.png)
+![Mobile-Terminated SMS Flow](diagrams/mt_sms_flow.png)
 
-### SIM OTA provisioning flow
+### SIM OTA Provisioning Flow
 
-![SIM OTA provisioning flow](diagrams/sim_ota_provisioning_flow.png)
+![SIM OTA Provisioning Flow](diagrams/sim_ota_provisioning_flow.png)
 
-Mermaid sources (`.mmd`) are included alongside the images for easy editing.
+Mermaid source files (`.mmd`) are included alongside the exported PNG diagrams for easy editing.
 
 ---
 
 ## Results
 
-### OTA delivery distribution by time slot
+### OTA Delivery Distribution by Time Slot
 
-![OTA delivery slots](output/ota_slots.png)
+![OTA Delivery Slots](output/ota_slots.png)
+
+The Python analysis calculates the number and percentage of successful OTA deliveries in each time slot and generates a bar chart for visual comparison.
 
 ---
 
 ## Key Findings
 
-> Replace with your actual numbers.
+The analysis focuses on:
 
-- **X%** of OTA messages were delivered within the first slot (`<slot definition>`).
-- **Y%** were delivered within `<slot>` (cumulative).
-- **N TIMSIs** had no successful delivery.
-- Delivery performance differs between operators, likely due to `<main reason from Q13>`. See [`docs/Q13_OTA_Delivery_Analysis.md`](docs/Q13_OTA_Delivery_Analysis.md) for details and recommendations.
+- OTA delivery performance across different time intervals.
+- Percentage of successful deliveries within each delivery slot.
+- Cumulative delivery percentages.
+- Identification of TIMSIs without successful delivery.
+- Potential network and infrastructure factors affecting OTA delivery performance.
+
+Refer to the SQL and Python outputs for the calculated results.
 
 ---
 
 ## Assumptions
 
-- Delivery duration is measured from `<start timestamp column>` to `<delivery timestamp column>`.
-- Slot boundaries: `<e.g. 0–1 min, 1–5 min, 5–30 min, >30 min>`.
-- Only successful deliveries count towards slot statistics; failed or pending attempts are excluded and reported separately.
-- All timestamps are treated as `<UTC / local>`.
-- Tested with Python `<version>` and MySQL `<version>`.
+- Delivery duration is calculated from the earliest `CDT` to the latest successful `MDT` for each TIMSI.
+- Only successful deliveries are included in delivery slot statistics.
+- Failed and pending deliveries are excluded from successful delivery duration calculations.
+- Delivery slots are defined as:
+  - 0–5 minutes
+  - 5–10 minutes
+  - 10–15 minutes
+  - 15–60 minutes
+  - More than 60 minutes
+- The 60-minute boundary is included in the 15–60-minute slot.
+- Timestamps are interpreted using the values supplied in the input dataset.
+- SQL analysis uses MySQL 8, and Python analysis uses Python 3.
 
 ---
 
 ## License / Notes
 
-Prepared as part of the Pyro Telecom internship assignment.
+Prepared as part of the Pyro Telecom Internship Assignment.
+
+This repository is intended for educational and technical demonstration purposes.
