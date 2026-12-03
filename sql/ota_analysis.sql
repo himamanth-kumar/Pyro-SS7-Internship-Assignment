@@ -18,8 +18,7 @@ CREATE TABLE OTA_REPORT (
     DLR_STATUS VARCHAR(10) NOT NULL
 );
 
--- Sample records used for demonstration.
--- Replace these with the exact records from the assignment PDF if different.
+
 
 INSERT INTO OTA_REPORT
 (TIMSI, MSG_SEQ, CDT, MDT, DLR_STATUS)
